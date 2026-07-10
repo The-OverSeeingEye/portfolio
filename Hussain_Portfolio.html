@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hussain Alramadhan — RF &amp; Power Electronics</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink:#16241F;
+    --paper:#EFF2EE;
+    --paper-dim:#E5E9E2;
+    --panel:#0E1B18;
+    --panel-line:#1E322D;
+    --trace:#4CE0A0;
+    --amber:#E0A458;
+    --wire:#1F3B4D;
+    --muted:#5B6B62;
+    --card:#FFFFFF;
+
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Source Serif 4', serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,242,238,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--paper-dim);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+  }
+  nav .navname{font-family:var(--mono); font-size:13px; font-weight:500;}
+  nav ul{list-style:none; display:flex; gap:22px;}
+  nav a{
+    font-family:var(--mono); font-size:12.5px; text-decoration:none;
+    color:var(--muted); letter-spacing:0.04em;
+    transition:color .15s ease;
+  }
+  nav a:hover{color:var(--ink);}
+  @media (max-width:640px){ nav ul{gap:14px;} nav ul li:nth-child(4),nav ul li:nth-child(5){display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--panel);
+    color:var(--paper);
+    overflow:hidden;
+    padding:88px 0 76px;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .smith-bg{
+    position:absolute; inset:0; z-index:1;
+    opacity:0.55;
+  }
+  .hero-eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--trace); margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--trace); box-shadow:0 0 8px var(--trace);
+    animation:blink 2.4s infinite ease-in-out;
+  }
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4rem);
+    line-height:1.02;
+    color:#F5F3EC;
+  }
+  .hero .role{
+    font-family:var(--body); font-style:italic; font-weight:400;
+    font-size:clamp(1.05rem,2.4vw,1.35rem);
+    color:#C7D6CE;
+    margin-top:16px;
+    max-width:560px;
+  }
+
+  .channels{
+    display:flex; flex-wrap:wrap; gap:0;
+    margin-top:44px;
+    border-top:1px solid var(--panel-line);
+  }
+  .channel{
+    flex:1 1 220px;
+    padding:16px 18px 0;
+    border-right:1px solid var(--panel-line);
+  }
+  .channel:last-child{border-right:none;}
+  .channel .tag{
+    font-family:var(--mono); font-size:11px; color:var(--trace);
+    letter-spacing:0.08em;
+  }
+  .channel .desc{
+    font-family:var(--mono); font-size:12.5px; color:#9FB0A7;
+    margin-top:6px; line-height:1.5;
+  }
+
+  .hero-links{margin-top:40px; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px;
+    padding:11px 18px;
+    border:1px solid var(--panel-line);
+    text-decoration:none;
+    color:var(--paper);
+    letter-spacing:0.03em;
+    transition:all .18s ease;
+  }
+  .btn.primary{background:var(--trace); color:#08130F; border-color:var(--trace); font-weight:500;}
+  .btn.primary:hover{background:#3fc98c;}
+  .btn:not(.primary):hover{border-color:var(--trace); color:var(--trace);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:76px 0;}
+  section.alt{background:var(--paper-dim);}
+  .sec-head{margin-bottom:40px;}
+  .sec-head h2{font-size:clamp(1.5rem,3vw,2rem); margin-top:8px;}
+  .sec-head .kicker{font-family:var(--mono); font-size:12px; color:var(--muted);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:start;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{margin-bottom:16px; color:#243830;}
+  .stat-block{
+    border-left:2px solid var(--wire);
+    padding-left:18px;
+  }
+  .stat-row{padding:14px 0; border-bottom:1px solid var(--paper-dim);}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .num{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.06em;}
+  .stat-row .val{font-family:var(--display); font-size:1.05rem; margin-top:2px;}
+
+  /* ---------- RESEARCH ---------- */
+  .research-card{
+    background:var(--card);
+    border:1px solid var(--paper-dim);
+    padding:32px;
+    display:grid;
+    grid-template-columns:1fr 260px;
+    gap:32px;
+    align-items:center;
+  }
+  @media (max-width:760px){.research-card{grid-template-columns:1fr;}}
+  .research-card h3{font-size:1.3rem; margin-bottom:6px;}
+  .research-meta{font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:16px;}
+  .research-card ul{padding-left:18px; color:#243830;}
+  .research-card li{margin-bottom:9px;}
+
+  .hyst-wrap{text-align:center;}
+  .hyst-wrap svg{width:100%; height:auto;}
+  .hyst-caption{font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:8px;}
+
+  .research-card + .research-card{margin-top:24px;}
+
+  /* ---------- LAB / COURSEWORK ---------- */
+  .lab-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:760px){.lab-grid{grid-template-columns:1fr;}}
+  .lab-card{background:var(--card); border:1px solid var(--paper-dim); padding:24px;}
+  .lab-card .code{font-family:var(--mono); font-size:11.5px; color:var(--amber); letter-spacing:0.05em;}
+  .lab-card h3{font-size:1.05rem; margin:6px 0 10px;}
+  .lab-card p{font-size:15px; color:#3A4A42;}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:900px){.proj-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--card); border:1px solid var(--paper-dim);
+    padding:22px; position:relative;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .proj-card:hover{transform:translateY(-3px); border-color:var(--wire);}
+  .proj-card .tools{font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-bottom:10px;}
+  .proj-card h3{font-size:1rem; margin-bottom:8px; line-height:1.3;}
+  .proj-card p{font-size:14px; color:#3A4A42;}
+  .proj-card .link{
+    display:inline-block; margin-top:12px; font-family:var(--mono); font-size:11.5px;
+    color:var(--wire); text-decoration:none; border-bottom:1px solid var(--wire);
+  }
+
+  /* ---------- SKILLS (datasheet pinout style) ---------- */
+  .pinout{border:1px solid var(--panel-line); background:var(--panel); color:var(--paper);}
+  .pin-row{
+    display:grid; grid-template-columns:180px 1fr;
+    border-bottom:1px solid var(--panel-line);
+  }
+  .pin-row:last-child{border-bottom:none;}
+  .pin-label{
+    font-family:var(--mono); font-size:12px; color:var(--trace);
+    padding:16px 18px; border-right:1px solid var(--panel-line);
+    letter-spacing:0.04em;
+  }
+  .pin-val{
+    font-family:var(--mono); font-size:12.5px; color:#D7E0DA;
+    padding:16px 18px; line-height:1.7;
+  }
+  @media (max-width:600px){.pin-row{grid-template-columns:1fr;} .pin-label{border-right:none; border-bottom:1px solid var(--panel-line);}}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--panel); color:var(--paper); padding:56px 0 32px;}
+  .foot-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; border-top:1px solid var(--panel-line); padding-top:28px;}
+  @media (max-width:700px){.foot-grid{grid-template-columns:repeat(2,1fr);}}
+  .foot-item .k{font-family:var(--mono); font-size:10.5px; color:var(--trace); letter-spacing:0.08em;}
+  .foot-item .v{font-family:var(--mono); font-size:13px; margin-top:6px;}
+  .foot-item a{text-decoration:none; color:var(--paper);}
+  .foot-item a:hover{color:var(--trace);}
+  .foot-bottom{margin-top:36px; font-family:var(--mono); font-size:11px; color:#7C8B83;}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .hero-eyebrow::before{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="navname">H. ALRAMADHAN</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#lab">Coursework</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="smith-bg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- Smith chart: constant resistance circles -->
+    <g fill="none" stroke="#1E322D" stroke-width="1.2">
+      <circle cx="820" cy="250" r="230"/>
+      <circle cx="900" cy="250" r="150" cx2=""/>
+      <circle cx="945" cy="250" r="105"/>
+      <circle cx="975" cy="250" r="75"/>
+      <circle cx="820" cy="250" r="115" transform="translate(0,0)"/>
+    </g>
+    <g fill="none" stroke="#1E322D" stroke-width="1">
+      <path d="M 590 250 A 460 460 0 0 1 820 40"/>
+      <path d="M 590 250 A 460 460 0 0 0 820 460"/>
+      <path d="M 590 250 A 230 230 0 0 1 820 130"/>
+      <path d="M 590 250 A 230 230 0 0 0 820 370"/>
+      <line x1="590" y1="250" x2="1050" y2="250"/>
+    </g>
+    <!-- animated trace: matching path sweep -->
+    <path id="sweep" d="M 610 130 C 720 90, 860 140, 920 250 C 950 310, 900 370, 830 380"
+      fill="none" stroke="#4CE0A0" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-eyebrow">CH1&nbsp;·&nbsp;LIVE&nbsp;—&nbsp;SAN DIEGO, CA</div>
+    <h1>Hussain Alramadhan</h1>
+    <p class="role">Electrical Engineering &amp; Mathematics, UC San Diego — RF circuit design and power electronics, with IC design and embedded systems tying the two together.</p>
+
+    <div class="channels">
+      <div class="channel">
+        <div class="tag">CH1 — RF &amp; POWER AMPLIFIERS</div>
+        <div class="desc">LNA &amp; amplifier design at 3.5 GHz, Smith chart matching, stability analysis — moving next into dedicated RF power amplifier design.</div>
+      </div>
+      <div class="channel">
+        <div class="tag">CH2 — POWER ELECTRONICS &amp; GRID</div>
+        <div class="desc">Converter topologies, MPPT, inverter control, grid operation &amp; modernization — expanding into IC-level power electronics and AI-driven grid operations.</div>
+      </div>
+      <div class="channel">
+        <div class="tag">CH3 — IC / EMBEDDED SYSTEMS</div>
+        <div class="desc">VLSI IC design, SystemVerilog hardware, FPGA bring-up, semiconductor device fab &amp; characterization.</div>
+      </div>
+      <div class="channel">
+        <div class="tag">CH4 — RESEARCH</div>
+        <div class="desc">Magneto-optic Kerr effect studies of ferrimagnetic thin films, Institut Jean Lamour, France.</div>
+      </div>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:Halramadhan@ucsd.edu">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/hussain-alramadhan-01397524a" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/The-OverSeeingEye" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div>
+      <div class="sec-head">
+        <div class="kicker">01 · SIGNAL</div>
+        <h2>About</h2>
+      </div>
+      <p>I'm a double-major undergraduate at UC San Diego — B.S. Electrical Engineering and B.S. Mathematics, currently at graduate standing — working across RF circuit design, semiconductor device fabrication, and computational electromagnetics.</p>
+      <p>My coursework runs the full graduate EM and RF sequence (antennas, applied EM theory, computational EM), transistor-level amplifier design in Keysight ADS, and hands-on device fabrication and characterization in UCSD's NANO3 cleanroom. Alongside that, I carry a proof-based math track — real analysis, abstract algebra, complex analysis, dynamical systems — that shapes how I reason about matching networks, numerical EM solvers, and device physics rather than just applying formulas.</p>
+      <p>In summer 2025 I did a research placement at the Institut Jean Lamour (Université de Lorraine, Nancy, France), studying magnetization switching in ferrimagnetic thin films by Kerr-effect microscopy.</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat-row"><div class="num">EDU</div><div class="val">B.S. EE + B.S. Math, UCSD — Graduate Standing</div></div>
+      <div class="stat-row"><div class="num">FOCUS</div><div class="val">RF &amp; Power Electronics, with IC/Embedded Systems</div></div>
+      <div class="stat-row"><div class="num">LAB</div><div class="val">NANO3 Cleanroom, UCSD</div></div>
+      <div class="stat-row"><div class="num">RESEARCH</div><div class="val">Institut Jean Lamour, Nancy, France</div></div>
+      <div class="stat-row"><div class="num">TOOLS</div><div class="val">Keysight ADS · MATLAB · SystemVerilog</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">02 · RESEARCH</div>
+      <h2>Research experience</h2>
+    </div>
+
+    <div class="research-card reveal">
+      <div>
+        <h3>Magneto-Optic Kerr Effect Studies of Ferrimagnetic Thin Films</h3>
+        <div class="research-meta">Institut Jean Lamour, Université de Lorraine, Nancy, France · Jun–Aug 2025 · PI: Eric Fullerton (UCSD) · Supervisors: Stéphane Mangin &amp; Aleena Joseph</div>
+        <ul>
+          <li>Investigated field- and temperature-dependent magnetization switching in Co<sub>x</sub>Ho<sub>100−x</sub> and Fe<sub>x</sub>Gd<sub>100−x</sub> ferrimagnetic thin films using MOKE microscopy.</li>
+          <li>Characterized room-temperature hysteresis loops across compositions (x = 66.8, 75.7, 79), including anomalous sub-coercive/zero-field switching.</li>
+          <li>Mapped switching temperature vs. applied DC field (200–300 K, 50–100 mT), tracking the TM-to-RE sublattice dominance crossover near the compensation point.</li>
+          <li>Automated hysteresis loop acquisition with LabVIEW.</li>
+        </ul>
+      </div>
+      <div class="hyst-wrap">
+        <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- gridlines -->
+          <g stroke="#E2E6E0" stroke-width="1">
+            <line x1="40" y1="160" x2="260" y2="160"/>
+            <line x1="40" y1="120" x2="260" y2="120"/>
+            <line x1="40" y1="80" x2="260" y2="80"/>
+            <line x1="40" y1="40" x2="260" y2="40"/>
+          </g>
+          <!-- axes -->
+          <line x1="40" y1="20" x2="40" y2="180" stroke="#5B6B62" stroke-width="1.2"/>
+          <line x1="40" y1="180" x2="260" y2="180" stroke="#5B6B62" stroke-width="1.2"/>
+          <!-- y labels -->
+          <text x="34" y="163" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">220</text>
+          <text x="34" y="123" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">240</text>
+          <text x="34" y="83" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">260</text>
+          <text x="34" y="43" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">280</text>
+          <!-- x labels -->
+          <text x="40" y="192" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">50</text>
+          <text x="128" y="192" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">70</text>
+          <text x="260" y="192" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#5B6B62">100</text>
+
+          <!-- heating curve (blue triangles) -->
+          <polyline points="40,28 84,32 128,42 172,42 242,44 260,50" fill="none" stroke="#1F3B4D" stroke-width="2"/>
+          <!-- cooling curve (amber squares) -->
+          <polyline points="84,164 128,144 172,138 242,120 260,118" fill="none" stroke="#E0A458" stroke-width="2"/>
+          <!-- average (dashed) -->
+          <line x1="40" y1="98" x2="260" y2="84" stroke="#5B6B62" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+          <text x="150" y="207" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#5B6B62">DC FIELD (mT)</text>
+          <text x="14" y="14" font-family="JetBrains Mono" font-size="8.5" fill="#5B6B62">T (K)</text>
+
+          <!-- legend -->
+          <line x1="150" y1="18" x2="164" y2="18" stroke="#1F3B4D" stroke-width="2"/>
+          <text x="168" y="21" font-family="JetBrains Mono" font-size="8" fill="#3A4A42">HEATING</text>
+          <line x1="150" y1="30" x2="164" y2="30" stroke="#E0A458" stroke-width="2"/>
+          <text x="168" y="33" font-family="JetBrains Mono" font-size="8" fill="#3A4A42">COOLING</text>
+        </svg>
+        <div class="hyst-caption">Switching temperature vs. field — heating &amp; cooling branches diverge, tracking the TM/RE sublattice crossover</div>
+      </div>
+    </div>
+
+    <div class="research-card reveal">
+      <div>
+        <h3>AI Vision System Lead — NASA SUITS Research</h3>
+        <div class="research-meta">Riverside City College · Aug 2022 – Jul 2023</div>
+        <ul>
+          <li>Led AI team developing a computer vision kit for AR HMD targeting NASA Artemis crew support; presented to senior NASA Artemis project engineers.</li>
+          <li>Developed material-wavelength detection via light-intensity differential analysis; coordinated hardware–software integration.</li>
+        </ul>
+      </div>
+      <div class="hyst-wrap">
+        <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="30" width="200" height="140" fill="none" stroke="#1F3B4D" stroke-width="2"/>
+          <circle cx="70" cy="70" r="10" fill="none" stroke="#E0A458" stroke-width="2"/>
+          <line x1="80" y1="70" x2="190" y2="70" stroke="#1F3B4D" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="190" cy="70" r="4" fill="#1F3B4D"/>
+          <path d="M 60 130 L 90 100 L 120 140 L 150 95 L 180 130 L 210 110" fill="none" stroke="#1F3B4D" stroke-width="2"/>
+          <text x="130" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5B6B62">AR HMD VISION KIT</text>
+        </svg>
+        <div class="hyst-caption">Material detection via wavelength differential</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">03 · LAB NOTEBOOK</div>
+      <h2>Coursework &amp; lab experience</h2>
+    </div>
+    <div class="lab-grid reveal">
+      <div class="lab-card">
+        <div class="code">ECE 166</div>
+        <h3>RF &amp; Microwave Circuit Design</h3>
+        <p>Designed an LNA and a high-gain amplifier at 3.5 GHz in Keysight ADS using the Avago ATF-34143 GaAs transistor — sub-0.5 dB noise figure, full Smith chart matching, stability circles, and manual Γ arithmetic cross-validated against simulation.</p>
+      </div>
+      <div class="lab-card">
+        <div class="code">ECE 222A/B/C</div>
+        <h3>RF Systems: Antenna Design &amp; Computational EM</h3>
+        <p>Antenna and RF system design (dipoles, phased arrays, MIMO, link budgets), Maxwell's equations &amp; waveguides, and computational EM (FDTD, FDFD, MOM, FEM). Implemented MOM/EFIE scattering solvers from scratch in MATLAB. Dedicated antenna design project coming next year.</p>
+      </div>
+      <div class="lab-card">
+        <div class="code">ECE 135A/B · 136L</div>
+        <h3>Semiconductor Devices &amp; Fabrication</h3>
+        <p>Fabricated Schottky diodes, MOS capacitors, and p-MOSFETs through a full NANO3 cleanroom process flow; characterized devices on a Keysight B1500A (I–V, C–V, TLM, Hall effect, D<sub>it</sub>).</p>
+      </div>
+      <div class="lab-card">
+        <div class="code">ECE 139</div>
+        <h3>Semiconductor Device Modeling &amp; Design</h3>
+        <p>DFT band-structure &amp; DOS calculations for GaN in Quantum ESPRESSO, benchmarked against Materials Project. Fit amorphous IGZO TFT I–V curves in Silvaco TCAD-Atlas by optimizing subgap defect-state parameters.</p>
+      </div>
+      <div class="lab-card">
+        <div class="code">ECE 165</div>
+        <h3>VLSI Digital IC Design</h3>
+        <p>Designed and characterized digital subsystems — ALUs, memory arrays, PLAs — across gate-array, standard-cell, and custom design methodologies.</p>
+      </div>
+      <div class="lab-card">
+        <div class="code">ECE 121A/B · 125A/B · 128A/B</div>
+        <h3>Power Electronics &amp; Grid Systems</h3>
+        <p>Power systems analysis &amp; energy conversion, power electronics I/II (converters, MPPT, inverter control), and real-world grid operation &amp; modernization. Continuing next into RF power amplifiers, AI-driven grid operations, and IC power electronics.</p>
+      </div>
+      <div class="lab-card">
+        <div class="code">MATH</div>
+        <h3>Applied &amp; Pure Mathematics</h3>
+        <p>Real analysis (incl. topology), abstract algebra (incl. combinatorics), complex analysis, dynamical systems &amp; chaos theory, PDEs, numerical analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">04 · BUILD LOG</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="proj-grid reveal">
+
+      <div class="proj-card">
+        <div class="tools">SYSTEMVERILOG · QUARTUS · MODELSIM</div>
+        <h3>Bitcoin Miner (SHA-256 Accelerator)</h3>
+        <p>Co-designed the Bitcoin miner module atop a team-built SHA-256 core: nonce iteration, a three-phase double-SHA-256 pipeline, and hash validation. Built for ECE 111.</p>
+        <a class="link" href="https://github.com/The-OverSeeingEye/SHA-256_TEAM_KARNA_ASADA" target="_blank" rel="noopener">Repo →</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="tools">VIVADO · VERILOG RTL · FPGA</div>
+        <h3>Remote-Controlled 4-Bit Calculator</h3>
+        <p>Full adder integrated with Sony IR remote logic, results on 7-segment displays. Built for ECE 25.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="tools">MATLAB · SIMULINK · LTSPICE</div>
+        <h3>Circuit Stability &amp; Oscillator Analysis</h3>
+        <p>Nyquist analysis of voltage-follower and differentiator circuits; Wien bridge oscillator design and closed-loop stability simulation.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="tools">PSIM · LTSPICE · MATLAB</div>
+        <h3>Emergency Power Systems Simulation</h3>
+        <p>6-phase DC/AC inverter for hospital backup power with Sine-PWM/SVM control; current-controlled SVPWM inverter with PI control for UPS operation. Built for ECE 125B.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="tools">PSIM · MATLAB</div>
+        <h3>Battery Charger with MPPT</h3>
+        <p>Perturb-and-Observe MPPT with an interleaved buck-boost converter; reduced current ripple from 18.5 A to 2.3 A. Built for ECE 128B.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="tools">PSIM · MATLAB</div>
+        <h3>Wind Turbine MPPT System</h3>
+        <p>Perturb-and-Observe MPPT control applied to a wind energy conversion system. Built for ECE 128B.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="tools">ARDUINO · MATLAB · ECE 5</div>
+        <h3>Line-Following Robot 🏆</h3>
+        <p>PID-controlled line-following robot (Arduino Mega, 7-channel photoresistor array, adaptive battery-aware turn scaling) built with a 4-person team. Placed first in all track challenges at the course competition.</p>
+        <a class="link" href="https://sites.google.com/ucsd.edu/team-3-ece-5-arduino-robot" target="_blank" rel="noopener">Site →</a>
+        <a class="link" href="https://github.com/The-OverSeeingEye/Line-Follower-RC_1" target="_blank" rel="noopener" style="margin-left:10px;">Repo →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="kicker">05 · DATASHEET</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="pinout">
+      <div class="pin-row"><div class="pin-label">RF &amp; MICROWAVE</div><div class="pin-val">Keysight ADS — S-parameters, Smith chart, LNA/amplifier design, noise figure, stability circles, matching networks</div></div>
+      <div class="pin-row"><div class="pin-label">EM SIMULATION</div><div class="pin-val">FDTD, FDFD, MOM/EFIE, FEM — numerical EM code implementation in MATLAB</div></div>
+      <div class="pin-row"><div class="pin-label">SEMICONDUCTOR</div><div class="pin-val">Keysight B1500A, MOKE microscopy, LabVIEW, Filmetrics, Karl Suss MJB3, Heidelberg MLA150, Oxford P80 RIE, NANO3 cleanroom</div></div>
+      <div class="pin-row"><div class="pin-label">DIGITAL &amp; VLSI</div><div class="pin-val">SystemVerilog, VIVADO, ModelSim, Quartus Prime, KiCad, LTspice — standard-cell &amp; custom IC design</div></div>
+      <div class="pin-row"><div class="pin-label">LANGUAGES</div><div class="pin-val">C/C++, Python, MATLAB, SystemVerilog, Assembly, Java</div></div>
+      <div class="pin-row"><div class="pin-label">MATHEMATICS</div><div class="pin-val">Real analysis, abstract algebra, complex analysis, dynamical systems, PDEs, numerical analysis</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0;">
+      <div class="kicker" style="color:#7C8B83;">06 · CONNECTOR</div>
+      <h2 style="color:#F5F3EC;">Get in touch</h2>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-item"><div class="k">EMAIL</div><div class="v"><a href="mailto:Halramadhan@ucsd.edu">Halramadhan@ucsd.edu</a></div></div>
+      <div class="foot-item"><div class="k">PHONE</div><div class="v">(909) 735-6920</div></div>
+      <div class="foot-item"><div class="k">LINKEDIN</div><div class="v"><a href="https://linkedin.com/in/hussain-alramadhan-01397524a" target="_blank" rel="noopener">/in/hussain-alramadhan</a></div></div>
+      <div class="foot-item"><div class="k">GITHUB</div><div class="v"><a href="https://github.com/The-OverSeeingEye" target="_blank" rel="noopener">/The-OverSeeingEye</a></div></div>
+    </div>
+    <div class="foot-bottom">San Diego, CA — UC San Diego, B.S. Electrical Engineering &amp; B.S. Mathematics</div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // smith chart sweep trace animation
+  const sweep = document.getElementById('sweep');
+  if(sweep){
+    const len = sweep.getTotalLength();
+    sweep.style.strokeDasharray = len;
+    sweep.style.strokeDashoffset = len;
+    requestAnimationFrame(()=>{
+      sweep.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)';
+      sweep.style.strokeDashoffset = 0;
+    });
+  }
+</script>
+
+</body>
+</html>
